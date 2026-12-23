@@ -1,0 +1,132 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sarthak Solutions | Dashboard</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#f4f6fa;color:#202b3c}
+.app{display:flex;min-height:100vh}
+.sidebar{width:235px;background:#172337;color:white;padding:25px 16px}
+.brand{font-size:21px;font-weight:bold;margin-bottom:40px}
+.brand span{color:#65a5ff}
+.nav{display:block;padding:13px;margin:7px 0;border-radius:8px;color:#c7d2e1;text-decoration:none;cursor:pointer}
+.nav.active,.nav:hover{background:#304665;color:white}
+.main{flex:1;padding:30px;min-width:0}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:30px;gap:12px}
+.top p{color:#778397;margin-top:7px}
+.profile{background:white;padding:12px 17px;border-radius:10px}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:17px;margin-bottom:25px}
+.card,.panel{background:white;padding:22px;border-radius:12px;border:1px solid #e8edf3}
+.card p{color:#788598;font-size:13px}
+.card h2{margin-top:13px;font-size:25px}
+.panel{margin-bottom:22px}
+.panel h3{margin-bottom:17px}
+table{width:100%;border-collapse:collapse;text-align:left}
+th,td{padding:14px 10px;border-bottom:1px solid #edf0f4;font-size:14px}
+th{color:#788598}
+.status{color:#148653;background:#e6f7ee;padding:5px 9px;border-radius:15px;font-size:12px}
+button{background:#2463df;color:white;border:0;border-radius:7px;padding:11px 16px;cursor:pointer}
+button:hover{background:#174db9}
+.section{display:none}
+.section.active{display:block}
+input{padding:11px;border:1px solid #dce2ea;border-radius:7px;margin:8px 5px 8px 0;max-width:100%}
+@media(max-width:900px){.cards{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.sidebar{width:75px;padding:15px 7px}.brand{font-size:12px}.nav{font-size:11px;padding:12px 5px}.main{padding:15px}.cards{grid-template-columns:1fr 1fr}.top h1{font-size:20px}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+<div class="brand">SARTHAK<span> SOLUTIONS</span></div>
+<a class="nav active" onclick="show('dashboard',this)">Dashboard</a>
+<a class="nav" onclick="show('inventory',this)">Inventory</a>
+<a class="nav" onclick="show('sales',this)">Sales</a>
+<a class="nav" onclick="show('customers',this)">Customers</a>
+<a class="nav" onclick="show('expenses',this)">Expenses</a>
+<a class="nav" onclick="show('analytics',this)">Analytics</a>
+</aside>
+<main class="main">
+<header class="top">
+<div><h1 id="heading">Dashboard</h1><p>Welcome to your business management workspace.</p></div>
+<div class="profile">Administrator</div>
+</header>
+
+<section id="dashboard" class="section active">
+<div class="cards">
+<div class="card"><p>Total Revenue</p><h2>₹0</h2></div>
+<div class="card"><p>Total Orders</p><h2>0</h2></div>
+<div class="card"><p>Total Products</p><h2 id="productCount">0</h2></div>
+<div class="card"><p>Low Stock Items</p><h2>0</h2></div>
+</div>
+<div class="panel">
+<h3>Welcome to Sarthak Solutions</h3>
+<p>Your central workspace for managing inventory, sales, customers and business operations.</p>
+</div>
+<div class="panel">
+<h3>Recent Activity</h3>
+<p>No transactions yet. Your business activity will appear here.</p>
+</div>
+</section>
+
+<section id="inventory" class="section">
+<div class="panel">
+<h3>Inventory Management</h3>
+<input id="product" placeholder="Product name">
+<input id="quantity" type="number" min="0" placeholder="Quantity">
+<button onclick="addProduct()">Add Product</button>
+<table><thead><tr><th>Product</th><th>Stock</th><th>Status</th></tr></thead>
+<tbody id="products"><tr><td colspan="3">No products added yet.</td></tr></tbody></table>
+</div>
+</section>
+
+<section id="sales" class="section">
+<div class="panel"><h3>Sales Management</h3><p>Sales tracking will be developed in the next version.</p></div>
+</section>
+<section id="customers" class="section">
+<div class="panel"><h3>Customer Management</h3><p>Customer records will be developed in the next version.</p></div>
+</section>
+<section id="expenses" class="section">
+<div class="panel"><h3>Expense Management</h3><p>Expense tracking will be developed in the next version.</p></div>
+</section>
+<section id="analytics" class="section">
+<div class="panel"><h3>Business Analytics</h3><p>Business reports and analytics will be developed in the next version.</p></div>
+</section>
+</main>
+</div>
+<script>
+function show(id,link){
+document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+document.querySelectorAll('.nav').forEach(n=>n.classList.remove('active'));
+document.getElementById(id).classList.add('active');
+link.classList.add('active');
+document.getElementById('heading').textContent=link.textContent;
+}
+let count=0;
+function addProduct(){
+const name=document.getElementById('product').value.trim();
+const qty=Number(document.getElementById('quantity').value);
+if(!name||document.getElementById('quantity').value===''||qty<0){
+alert('Enter a valid product name and quantity');
+return;
+}
+if(count===0)document.getElementById('products').innerHTML='';
+const row=document.createElement('tr');
+const a=document.createElement('td');
+const b=document.createElement('td');
+const c=document.createElement('td');
+a.textContent=name;
+b.textContent=qty;
+c.innerHTML='<span class="status">'+(qty<10?'Low Stock':'In Stock')+'</span>';
+row.append(a,b,c);
+document.getElementById('products').appendChild(row);
+count++;
+document.getElementById('productCount').textContent=count;
+document.getElementById('product').value='';
+document.getElementById('quantity').value='';
+}
+</script>
+</body>
+</html>
